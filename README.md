@@ -205,7 +205,7 @@ assets/fonts/               bundled OFL fonts (Lato, Cormorant Garamond + licenc
 .opencode/                  project MCP config + Rork skills for OpenCode agents
 colab/                      generated job zip + one-cell notebook
 docs/                       architecture, feel engine, treatment, Colab guide, verification
-tests/                      pytest suite (54 tests)
+tests/                      pytest suite (55 tests)
 ```
 
 ## Documentation

@@ -89,7 +89,7 @@ posters → `results.json`) using the real Blender/FFmpeg binaries (≈17 s rend
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-**54 tests pass** (`.venv`, Python 3.11): util/feel inheritance, spec validation, title
+**55 tests pass** (`.venv`, Python 3.11): util/feel inheritance, spec validation, title
 resolution + vertical overrides, audio synthesis determinism, post pipeline (grade, bloom,
 grain, fades, crops, overlays at project and animatic resolutions, contact sheets),
 content-addressed cache, Colab bundle + notebook contract + standalone `run_job` contract,
@@ -123,4 +123,4 @@ master verification, MCP stdio protocol, and pipeline plan/targets/shot specs.
 | `animatic` | 240 rendered plates → 16:9 + 9:16 masters (960×540 / 540×960, 24 fps, 10.00 s, H.264 yuv420p + AAC stereo 48 kHz, `verified=True`, posters + report.json) |
 | `colab` | `colab/aurora-headphones_job.zip` (2.78 MB, 40 files) + `colab/Rork_Aurora_Colab.ipynb` with `JOB_URL` auto-download; release asset on GitHub; one-click Colab link in README |
 | remote runner | mini job on real Blender + FFmpeg → verified MP4s + results.json |
-| pytest | 54 passed |
+| pytest | 55 passed |
