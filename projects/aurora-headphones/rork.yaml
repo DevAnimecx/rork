@@ -1,0 +1,653 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  AURORA — wireless over-ear headphones · 10 s hero film
+#  Rork project spec.  Every value is consumed by the pipeline.
+# ═══════════════════════════════════════════════════════════════════════════
+name: aurora-headphones
+title: "AURORA — Silence, Engineered"
+client: Aurora Audio
+version: "1.0.0"
+feel: luxury
+format:
+  width: 1920
+  height: 1080
+  fps: 24
+  duration: 10.0
+
+# ── Stage 1 · Geometry (Sculta 0.5.1) ──────────────────────────────────────
+geometry:
+  engine: sculta
+  source: geometry.sculta
+  preview:
+    view: iso
+    size: 1024
+
+# ── Stage 2 · Conditioning (Hullyeah 0.4.0) ────────────────────────────────
+condition:
+  engine: hullyeah
+  script: condition.hully
+  strict: true
+
+# ── Stage 3 · Motion clip (BoneDry 0.2.0) ──────────────────────────────────
+motion:
+  engine: bonedry
+  script: motion.bd
+  duration: 2.5
+  fps: 24
+  strict: true
+
+# ── Stage 4 · Fast look-dev still (Jolteon 0.1.0, CPU) ─────────────────────
+lookdev:
+  engine: jolteon
+  width: 1280
+  height: 720
+  spp: 24
+
+# ── Validation stills (Blender, local CPU) ─────────────────────────────────
+preview:
+  width: 960
+  height: 540
+  samples: 20
+  adaptive_threshold: 0.03
+  # zero-based frames rendered per shot for styleframes (2 per shot)
+  stills:
+    default: [6, 57]
+    reveal: [6, 57]
+    detail: [26, 44]
+    orbit: [32, 58]
+    signature: [46, 58]
+
+# ── Animatic (Blender low-res, local CPU) ──────────────────────────────────
+animatic:
+  width: 480
+  height: 270
+  samples: 6
+  adaptive_threshold: 0.05
+  denoise: true
+  crf: 23
+  preset: veryfast
+
+# ── Final render (Blender Cycles, Colab GPU or optional local-final) ───────
+render:
+  engine: blender
+  samples: 96
+  adaptive_threshold: 0.015
+  denoise: true
+
+# ── Score (procedural, NumPy) ──────────────────────────────────────────────
+audio:
+  engine: rork.audio
+  preset: aurora_pulse
+  bpm: 120
+  sample_rate: 48000
+  duration: 10.0
+  target_lufs: -14.0
+  true_peak: -1.5
+  seed: 20261229
+
+# ── Delivery ───────────────────────────────────────────────────────────────
+outputs:
+  aspects: [16x9, 9x16]
+  crf: 16
+  preset: slow
+  preview_crf: 23
+  poster:
+    shot: signature
+    frame: 34            # local frame index inside the shot
+  vertical:
+    focus_x: 0.5         # default horizontal crop focus for 9:16 center crops
+colab:
+  notebook: Rork_Aurora_Colab.ipynb
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  SHOTS — 4 × 60 frames = 240 frames = 10.0 s @ 24 fps
+#  Colour temperatures were converted to RGB by the pipeline (Tanner Helland).
+#  Coordinates: metres, Z-up; product lifted 0.075 m above the cyclorama.
+# ═══════════════════════════════════════════════════════════════════════════
+shots:
+  # ── 01 REVEAL · 0.0–2.5 s ────────────────────────────────────────────────
+  - id: reveal
+    gloss: "Hero reveal — camera arcs to the champagne plate as the key light rises."
+    frames: 60
+    product:
+      lift: 0.075
+      spin_start: 14
+      spin_end: 0
+      spin_ease: smooth
+    vertical_crop:
+      focus_x: 0.535       # keeps the gold-plate cup inside the 9:16 frame
+    camera:
+      start: {az: 48, el: 7, dist: 0.86, fov: 30, target: [0.0, 0.0, 0.132]}
+      end:   {az: 60, el: 10, dist: 0.90, fov: 30, target: [0.0, 0.0, 0.126]}
+      ease: smooth
+      fstop: 4.0
+    lights:
+      - name: key
+        type: area
+        az: 48
+        el: 32
+        dist: 1.25
+        energy: [45, 80]
+        size: [0.9, 0.7]
+        color: [1.0, 0.8071, 0.6513]       # 4300 K
+        aim: [0.0, 0.0, 0.14]
+      - name: rim
+        type: area
+        az: 142
+        el: 38
+        dist: 1.1
+        energy: [60, 115]
+        size: [0.2, 0.9]
+        color: [0.8566, 0.8947, 1.0]       # 8500 K
+        aim: [0.0, 0.0, 0.14]
+      - name: kicker
+        type: area
+        az: -115
+        el: 20
+        dist: 1.0
+        energy: [30, 60]
+        size: [0.16, 0.6]
+        color: [1.0, 0.6, 0.28]            # amber
+        aim: [0.0, 0.0, 0.11]
+      - name: top
+        type: area
+        az: -5
+        el: 80
+        dist: 1.05
+        energy: 35
+        size: [0.8, 0.25]
+        color: [0.934, 0.939, 1.0]         # 7000 K
+        aim: [0.0, 0.0, 0.13]
+      - name: fill
+        type: area
+        az: 8
+        el: 6
+        dist: 1.6
+        energy: 24
+        size: [1.3, 0.9]
+        color: [0.968, 0.973, 1.0]         # 5600 K
+        aim: [0.0, 0.0, 0.13]
+      - name: pool
+        type: spot
+        az: 0
+        el: 89
+        dist: 1.8
+        energy: 32
+        size: 0.08
+        radius: 0.08
+        spot_size: 1.05
+        spot_blend: 0.85
+        color: [1.0, 0.78, 0.55]
+        aim: [0.05, 0.08, 0.0]
+    bokeh:
+      - {pos: [0.5, 1.02, 0.07], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [0.74, 0.99, 0.16], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [-0.66, 1.0, 0.11], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [-0.48, 1.03, 0.06], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [0.98, 0.96, 0.21], radius: 0.014, color: [1.0, 0.52, 0.18], strength: 10}
+      - {pos: [-0.92, 0.97, 0.19], radius: 0.013, color: [1.0, 0.52, 0.18], strength: 9}
+      - {pos: [1.22, 0.93, 0.12], radius: 0.011, color: [0.3, 0.5, 1.0], strength: 9}
+      - {pos: [0.36, 1.04, 0.2], radius: 0.009, color: [1.0, 0.55, 0.25], strength: 9}
+    titles:
+      - id: wordmark
+        type: text
+        style: wordmark
+        text: AURORA
+        size: 38
+        tracking: 22
+        x: 0.5
+        y: 0.026
+        align: center
+        start: 0.50
+        end: 2.50
+        fade_in: 0.75
+        fade_out: 0.0
+        rise: 12
+        vertical: {x: 0.5, y: 0.022, size: 34, tracking: 20}
+      - id: subline
+        type: text
+        style: label
+        text: "WIRELESS OVER-EAR  ·  CHAMPAGNE EDITION"
+        size: 13
+        tracking: 5.5
+        x: 0.5
+        y: 0.068
+        align: center
+        start: 0.85
+        end: 2.50
+        fade_in: 0.8
+        fade_out: 0.0
+        rise: 8
+        vertical: {x: 0.5, y: 0.049, size: 12, tracking: 4.2}
+
+  # ── 02 DETAIL · 2.5–5.0 s ────────────────────────────────────────────────
+  - id: detail
+    gloss: "Macro craft study — gold trim, emblem and machined inlays with moving glint."
+    frames: 60
+    product:
+      lift: 0.075
+      spin_start: 12
+      spin_end: -8
+      spin_ease: smooth
+    camera:
+      start: {az: 64, el: 5, dist: 0.36, fov: 26, target: [0.076, 0.0, 0.086]}
+      end:   {az: 80, el: 9, dist: 0.315, fov: 26, target: [0.082, 0.0, 0.082]}
+      ease: smooth
+      fstop: 3.2
+    lights:
+      - name: key
+        type: area
+        az: 78
+        el: 26
+        dist: 0.85
+        energy: [38, 52]
+        size: [0.5, 0.36]
+        color: [1.0, 0.799, 0.626]        # 4200 K
+        aim: [0.06, 0.0, 0.085]
+      - name: rim
+        type: area
+        az: 152
+        el: 36
+        dist: 0.85
+        energy: [50, 85]
+        size: [0.16, 0.7]
+        color: [0.8566, 0.8947, 1.0]       # 8600 K
+        aim: [0.04, 0.0, 0.11]
+      - name: kicker
+        type: area
+        az: -110
+        el: 22
+        dist: 0.95
+        energy: [34, 52]
+        size: [0.14, 0.55]
+        color: [1.0, 0.6, 0.28]
+        aim: [0.0, 0.0, 0.11]
+      - name: top
+        type: area
+        az: 25
+        el: 78
+        dist: 0.95
+        energy: 26
+        size: [0.7, 0.22]
+        color: [0.9286, 0.9366, 1.0]       # 7200 K
+        aim: [0.04, 0.0, 0.11]
+      - name: glint
+        type: area
+        az: 104
+        el: 14
+        dist: 0.8
+        energy: [10, 34]
+        size: [0.14, 0.14]
+        color: [0.978, 0.981, 1.0]         # 5200 K
+        aim: [0.06, 0.0, 0.085]
+      - name: fill
+        type: area
+        az: 24
+        el: 8
+        dist: 1.2
+        energy: 14
+        size: [1.0, 0.8]
+        color: [0.968, 0.973, 1.0]
+        aim: [0.06, 0.0, 0.085]
+      - name: pool
+        type: spot
+        az: 0
+        el: 89
+        dist: 1.8
+        energy: 22
+        size: 0.08
+        spot_size: 1.05
+        spot_blend: 0.85
+        color: [1.0, 0.78, 0.55]
+        aim: [0.05, 0.08, 0.0]
+    bokeh:
+      - {pos: [0.74, 0.99, 0.16], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [0.98, 0.96, 0.21], radius: 0.014, color: [1.0, 0.52, 0.18], strength: 10}
+      - {pos: [-0.48, 1.03, 0.06], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [1.22, 0.93, 0.12], radius: 0.011, color: [0.3, 0.5, 1.0], strength: 9}
+    titles:
+      - id: eyebrow
+        type: text
+        style: label
+        text: "CRAFT  ·  01"
+        size: 14
+        tracking: 5
+        x: 0.058
+        y: 0.088
+        align: left
+        start: 0.28
+        end: 2.10
+        fade_in: 0.55
+        fade_out: 0.45
+        rise: 8
+        backdrop: {edge: top, extent: 0.46, alpha: 0.66}
+        vertical: {x: 0.5, y: 0.034, align: center, size: 13, tracking: 4.2, backdrop: {edge: top, extent: 0.34, alpha: 0.62}}
+      - id: statement
+        type: text
+        style: display
+        text: "Aerospace titanium.\nHand-finished gold."
+        size: 58
+        line_height: 1.1
+        tracking: 0
+        x: 0.054
+        y: 0.128
+        align: left
+        start: 0.40
+        end: 2.10
+        fade_in: 0.6
+        fade_out: 0.45
+        rise: 14
+        vertical: {x: 0.5, y: 0.060, size: 40, align: center, tracking: 0}
+
+  # ── 03 ORBIT · 5.0–7.5 s ─────────────────────────────────────────────────
+  - id: orbit
+    gloss: "Full-body orbit — cushions to gold plate in one smooth 90° turn on the impact."
+    frames: 60
+    product:
+      lift: 0.075
+      spin_start: 44
+      spin_end: -46
+      spin_ease: smooth
+    camera:
+      start: {az: 32, el: 6, dist: 0.98, fov: 30, target: [0.0, 0.0, 0.128]}
+      end:   {az: -20, el: 10, dist: 0.92, fov: 30, target: [0.0, 0.0, 0.126]}
+      ease: smooth
+      fstop: 4.0
+    look:
+      exposure: 0.2
+    lights:
+      - name: key
+        type: area
+        az: 42
+        el: 34
+        dist: 1.2
+        energy: [62, 50]
+        size: [0.9, 0.7]
+        color: [1.0, 0.8149, 0.6692]       # 4400 K
+        aim: [0.0, 0.0, 0.14]
+      - name: rim
+        type: area
+        az: 138
+        el: 38
+        dist: 1.08
+        energy: [95, 80]
+        size: [0.2, 0.9]
+        color: [0.8566, 0.8947, 1.0]       # 8500 K
+        aim: [0.0, 0.0, 0.14]
+      - name: kicker
+        type: area
+        az: -118
+        el: 22
+        dist: 1.0
+        energy: [44, 58]
+        size: [0.16, 0.6]
+        color: [1.0, 0.6, 0.28]
+        aim: [0.0, 0.0, 0.11]
+      - name: top
+        type: area
+        az: -5
+        el: 80
+        dist: 1.05
+        energy: 38
+        size: [0.8, 0.25]
+        color: [0.934, 0.939, 1.0]
+        aim: [0.0, 0.0, 0.13]
+      - name: fill
+        type: area
+        az: 6
+        el: 6
+        dist: 1.6
+        energy: 26
+        size: [1.3, 0.9]
+        color: [0.968, 0.973, 1.0]
+        aim: [0.0, 0.0, 0.13]
+      - name: pool
+        type: spot
+        az: 0
+        el: 89
+        dist: 1.8
+        energy: 40
+        size: 0.08
+        spot_size: 1.05
+        spot_blend: 0.85
+        color: [1.0, 0.78, 0.55]
+        aim: [0.05, 0.08, 0.0]
+    bokeh:
+      - {pos: [0.5, 1.02, 0.07], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [0.74, 0.99, 0.16], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [-0.66, 1.0, 0.11], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [-0.48, 1.03, 0.06], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [0.98, 0.96, 0.21], radius: 0.014, color: [1.0, 0.52, 0.18], strength: 10}
+      - {pos: [-0.92, 0.97, 0.19], radius: 0.013, color: [1.0, 0.52, 0.18], strength: 9}
+      - {pos: [1.22, 0.93, 0.12], radius: 0.011, color: [0.3, 0.5, 1.0], strength: 9}
+      - {pos: [0.36, 1.04, 0.2], radius: 0.009, color: [1.0, 0.55, 0.25], strength: 9}
+    titles:
+      - id: feature_1
+        type: text
+        style: label
+        text: "40H PLAYTIME"
+        size: 15
+        tracking: 4.6
+        color: "#f2e9da"
+        x: 0.25
+        y: 0.900
+        align: center
+        start: 0.30
+        end: 2.50
+        fade_in: 0.5
+        rise: 8
+        backdrop: {edge: bottom, extent: 0.24, alpha: 0.55}
+        vertical: {visible: false}
+      - id: rule_1
+        type: line
+        x: 0.25
+        y: 0.872
+        length: 0.011
+        thickness: 2
+        color: "#c9a15e"
+        start: 0.30
+        end: 2.50
+        fade_in: 0.5
+        vertical: {visible: false}
+      - id: feature_2
+        type: text
+        style: label
+        text: "ADAPTIVE ANC"
+        size: 15
+        tracking: 4.6
+        color: "#f2e9da"
+        x: 0.50
+        y: 0.900
+        align: center
+        start: 0.50
+        end: 2.50
+        fade_in: 0.5
+        rise: 8
+        vertical: {visible: false}
+      - id: rule_2
+        type: line
+        x: 0.50
+        y: 0.872
+        length: 0.011
+        thickness: 2
+        color: "#c9a15e"
+        start: 0.50
+        end: 2.50
+        fade_in: 0.5
+        vertical: {visible: false}
+      - id: feature_3
+        type: text
+        style: label
+        text: "TITANIUM ARC"
+        size: 15
+        tracking: 4.6
+        color: "#f2e9da"
+        x: 0.75
+        y: 0.900
+        align: center
+        start: 0.70
+        end: 2.50
+        fade_in: 0.5
+        rise: 8
+        vertical: {visible: false}
+      - id: rule_3
+        type: line
+        x: 0.75
+        y: 0.872
+        length: 0.011
+        thickness: 2
+        color: "#c9a15e"
+        start: 0.70
+        end: 2.50
+        fade_in: 0.5
+        vertical: {visible: false}
+      - id: features_vertical
+        type: text
+        style: label
+        text: "40H PLAYTIME  ·  ADAPTIVE ANC  ·  TITANIUM ARC"
+        size: 13
+        tracking: 3.4
+        x: 0.5
+        y: 0.928
+        align: center
+        visible: false
+        start: 0.35
+        end: 2.50
+        fade_in: 0.6
+        backdrop: {edge: bottom, extent: 0.26, alpha: 0.6}
+        vertical: {visible: true}
+
+  # ── 04 SIGNATURE · 7.5–10.0 s ────────────────────────────────────────────
+  - id: signature
+    gloss: "Pull-back settle and end lockup: AURORA — Silence, engineered."
+    frames: 60
+    product:
+      lift: 0.075
+      spin_start: 24
+      spin_end: 4
+      spin_ease: gentle
+    camera:
+      start: {az: 42, el: 8, dist: 1.22, fov: 30, target: [-0.010, 0.0, 0.096]}
+      end:   {az: 26, el: 6.5, dist: 1.38, fov: 30, target: [-0.018, 0.0, 0.088]}
+      ease: smooth
+      fstop: 4.0
+    look:
+      exposure: 0.12
+    lights:
+      - name: key
+        type: area
+        az: 46
+        el: 34
+        dist: 1.22
+        energy: [55, 38]
+        size: [0.9, 0.7]
+        color: [1.0, 0.8149, 0.6692]       # 4400 K
+        aim: [0.0, 0.0, 0.14]
+      - name: rim
+        type: area
+        az: 140
+        el: 38
+        dist: 1.08
+        energy: [95, 70]
+        size: [0.2, 0.9]
+        color: [0.8566, 0.8947, 1.0]
+        aim: [0.0, 0.0, 0.14]
+      - name: kicker
+        type: area
+        az: -116
+        el: 22
+        dist: 1.0
+        energy: [46, 32]
+        size: [0.16, 0.6]
+        color: [1.0, 0.6, 0.28]
+        aim: [0.0, 0.0, 0.11]
+      - name: top
+        type: area
+        az: -5
+        el: 80
+        dist: 1.05
+        energy: 30
+        size: [0.8, 0.25]
+        color: [0.934, 0.939, 1.0]
+        aim: [0.0, 0.0, 0.13]
+      - name: fill
+        type: area
+        az: 8
+        el: 6
+        dist: 1.6
+        energy: 20
+        size: [1.3, 0.9]
+        color: [0.968, 0.973, 1.0]
+        aim: [0.0, 0.0, 0.13]
+      - name: pool
+        type: spot
+        az: 0
+        el: 89
+        dist: 1.8
+        energy: 30
+        size: 0.08
+        spot_size: 1.05
+        spot_blend: 0.85
+        color: [1.0, 0.78, 0.55]
+        aim: [0.05, 0.08, 0.0]
+    bokeh:
+      - {pos: [0.5, 1.02, 0.07], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [0.74, 0.99, 0.16], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [-0.66, 1.0, 0.11], radius: 0.012, color: [0.3, 0.5, 1.0], strength: 11}
+      - {pos: [-0.48, 1.03, 0.06], radius: 0.01, color: [1.0, 0.52, 0.18], strength: 14}
+      - {pos: [0.98, 0.96, 0.21], radius: 0.014, color: [1.0, 0.52, 0.18], strength: 10}
+      - {pos: [-0.92, 0.97, 0.19], radius: 0.013, color: [1.0, 0.52, 0.18], strength: 9}
+      - {pos: [1.22, 0.93, 0.12], radius: 0.011, color: [0.3, 0.5, 1.0], strength: 9}
+    titles:
+      - id: wordmark
+        type: text
+        style: wordmark
+        text: AURORA
+        size: 44
+        tracking: 24
+        x: 0.5
+        y: 0.722
+        align: center
+        start: 0.50
+        end: 2.50
+        fade_in: 0.65
+        rise: 10
+        backdrop: {edge: bottom, extent: 0.42, alpha: 0.58}
+        vertical: {y: 0.668, size: 38, tracking: 20, backdrop: {edge: bottom, extent: 0.48, alpha: 0.62}}
+      - id: rule
+        type: line
+        x: 0.5
+        y: 0.790
+        length: 0.030
+        thickness: 2
+        color: "#c9a15e"
+        start: 0.75
+        end: 2.50
+        fade_in: 0.6
+        vertical: {y: 0.727, length: 0.075}
+      - id: tagline
+        type: text
+        style: accent
+        text: "Silence, engineered."
+        size: 66
+        tracking: 0
+        x: 0.5
+        y: 0.808
+        align: center
+        start: 0.82
+        end: 2.50
+        fade_in: 0.7
+        rise: 12
+        vertical: {y: 0.744, size: 56}
+      - id: micro
+        type: text
+        style: label
+        text: "AURORA AUDIO  ·  WIRELESS OVER-EAR  ·  2026"
+        size: 12.5
+        tracking: 5
+        x: 0.5
+        y: 0.928
+        align: center
+        start: 1.20
+        end: 2.50
+        fade_in: 0.7
+        vertical: {y: 0.862, size: 11.5, tracking: 4.2}

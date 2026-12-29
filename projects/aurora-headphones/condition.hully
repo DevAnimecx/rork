@@ -1,0 +1,10 @@
+# condition.hully — AURORA headphones mesh conditioning (Hullyeah 0.4)
+# Input: Sculta geometry.glb (17 parts, 6 PBR materials, metres, Z-up).
+# Run via:  rork achieve --project aurora-headphones --target assets
+#
+# 1. weld            coincident vertices from mirrored/beveled parts, keep parts separate
+# 2. fix_normals     consistent outward winding for Cycles + glTF
+# 3. uv_pack         ARAP-relaxed UV atlas (≈55 s on this 17-part assembly)
+| weld(eps=1e-4, preserve_parts=true)
+| fix_normals()
+| uv_pack(angle=45, margin=0.01)

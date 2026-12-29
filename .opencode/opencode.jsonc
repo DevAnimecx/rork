@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project-local MCP server for Rork: one tool, `achieve`, that runs the
+  // zero-cost cinematic DAG (see README.md → "Use Rork from OpenCode").
+  // `mcp.servers` is the OpenCode V2 shape; `protocol: "legacy"` selects the
+  // classic initialize/tools/list/tools/call handshake our stdio server speaks.
+  "mcp": {
+    "servers": {
+      "rork": {
+        "type": "local",
+        "command": [".venv/Scripts/python.exe", "-m", "rork.mcp"],
+        "cwd": ".",
+        "protocol": "legacy"
+      }
+    }
+  }
+}

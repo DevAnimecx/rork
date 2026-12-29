@@ -1,0 +1,78 @@
+# Feel Engine preset — ENERGETIC
+# Punchy, fast, saturated. Hard cuts, snap zooms, beat-driven motion.
+name: energetic
+label: Energetic
+tagline: Punchy, fast, saturated. Cut on the beat.
+extends: luxury
+
+mood:
+  pace: fast
+  energy: 0.88
+  warmth: 0.45
+  contrast: 0.9
+  density: 0.78
+
+camera:
+  default_fov: 34
+  default_fstop: 2.8
+  default_ease: ease_out
+  move_scale: 1.35
+  orbit_deg: 28
+  push_in: 0.84
+
+look:
+  view_transform: AgX
+  look: AgX - Punchy
+  exposure: 0.22
+
+scene:
+  world:
+    color: [0.010, 0.016, 0.036]
+    strength: 0.30
+  backdrop:
+    color: [0.007, 0.008, 0.012]
+    roughness: 0.24
+    wall_height: 3.4
+    curve_start: 1.05
+    curve_radius: 1.0
+
+grade:
+  scrim: 0.22
+  contrast: 1.14
+  pivot: 0.40
+  saturation: 1.16
+  lift: [0.002, 0.002, 0.005]
+  shadows_tint: [0.955, 0.995, 1.065]
+  highlights_tint: [1.055, 1.010, 0.935]
+  bloom:
+    threshold: 0.66
+    radius: 26
+    strength: 0.30
+  vignette:
+    strength: 0.24
+    start: 0.46
+  grain:
+    strength: 0.016
+  fade_in_s: 0.10
+  fade_out_s: 0.18
+
+typography:
+  wordmark: {font: lato-bold, tracking_em: 0.30, color: "#ffffff"}
+  display: {font: lato-bold, color: "#ffffff"}
+  accent: {font: lato-bold, color: "#ffb347"}
+  label: {font: lato-bold, tracking_em: 0.22, color: "#ffb347"}
+  body: {font: lato-regular, color: "#f4f4f4"}
+  rule: {color: "#ff8a3d"}
+
+palette:
+  ink: "#05070a"
+  obsidian: "#10141c"
+  champagne: "#ff8a3d"
+  ivory: "#ffffff"
+  cool: "#3fd4ff"
+
+audio:
+  preset: kinetic_drive
+  bpm: 128
+  target_lufs: -13
+  true_peak_db: -1.5

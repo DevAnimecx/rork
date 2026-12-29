@@ -1,0 +1,78 @@
+# Feel Engine preset — EDITORIAL
+# Considered, matte, typographic. Paper whites, soft blacks, restrained colour.
+name: editorial
+label: Editorial
+tagline: Considered, matte, typographic. Type carries the frame.
+extends: luxury
+
+mood:
+  pace: measured
+  energy: 0.42
+  warmth: 0.52
+  contrast: 0.58
+  density: 0.55
+
+camera:
+  default_fov: 28
+  default_fstop: 5.6
+  default_ease: smooth
+  move_scale: 0.85
+  orbit_deg: 10
+  push_in: 0.92
+
+look:
+  view_transform: AgX
+  look: AgX - Base Contrast
+  exposure: 0.30
+
+scene:
+  world:
+    color: [0.030, 0.028, 0.026]
+    strength: 0.55
+  backdrop:
+    color: [0.020, 0.019, 0.018]
+    roughness: 0.46
+    wall_height: 3.4
+    curve_start: 1.05
+    curve_radius: 1.0
+
+grade:
+  scrim: 0.36
+  contrast: 0.97
+  pivot: 0.46
+  saturation: 0.86
+  lift: [0.014, 0.014, 0.017]
+  shadows_tint: [0.985, 1.000, 1.020]
+  highlights_tint: [1.020, 1.005, 0.980]
+  bloom:
+    threshold: 0.80
+    radius: 18
+    strength: 0.12
+  vignette:
+    strength: 0.16
+    start: 0.50
+  grain:
+    strength: 0.022
+  fade_in_s: 0.45
+  fade_out_s: 0.60
+
+typography:
+  wordmark: {font: cormorant-medium, tracking_em: 0.34, color: "#f3efe7"}
+  display: {font: cormorant-light, color: "#f3efe7"}
+  accent: {font: cormorant-italic, color: "#c7b299"}
+  label: {font: lato-regular, tracking_em: 0.34, color: "#b9a589"}
+  body: {font: lato-light, color: "#e6e1d7"}
+  rule: {color: "#b9a589"}
+
+palette:
+  ink: "#0e0e0f"
+  obsidian: "#1b1b1d"
+  champagne: "#b9a589"
+  ivory: "#f3efe7"
+  cool: "#9aa7b4"
+
+audio:
+  preset: quiet_editorial
+  bpm: 96
+  target_lufs: -16
+  true_peak_db: -2.0

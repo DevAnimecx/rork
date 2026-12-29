@@ -1,0 +1,26 @@
+# Runtime and downloaded tools
+tools/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Build outputs and caches
+.rork/
+build/
+dist/
+output/
+incoming/
+scratch/
+*.log
+*.blend1
+
+# Keep the shipped Colab notebook; the job zip is rebuilt by `rork achieve --target colab`
+colab/_checkpoints/
+colab/*_job.zip
+colab/*.zip.tmp
+
+# Local secrets
+.env
+*.key

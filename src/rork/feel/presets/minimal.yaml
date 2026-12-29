@@ -1,0 +1,78 @@
+# Feel Engine preset — MINIMAL
+# Clean, bright, precise. Space, symmetry, almost no grain.
+name: minimal
+label: Minimal
+tagline: Clean, bright, precise. Space is the luxury.
+extends: luxury
+
+mood:
+  pace: steady
+  energy: 0.50
+  warmth: 0.40
+  contrast: 0.50
+  density: 0.20
+
+camera:
+  default_fov: 32
+  default_fstop: 8.0
+  default_ease: smooth
+  move_scale: 0.9
+  orbit_deg: 12
+  push_in: 0.90
+
+look:
+  view_transform: AgX
+  look: AgX - Base Contrast
+  exposure: 0.45
+
+scene:
+  world:
+    color: [0.050, 0.054, 0.060]
+    strength: 0.80
+  backdrop:
+    color: [0.040, 0.042, 0.046]
+    roughness: 0.40
+    wall_height: 3.4
+    curve_start: 1.05
+    curve_radius: 1.0
+
+grade:
+  scrim: 0.10
+  contrast: 1.03
+  pivot: 0.45
+  saturation: 1.00
+  lift: [0.008, 0.008, 0.009]
+  shadows_tint: [1.000, 1.000, 1.000]
+  highlights_tint: [1.000, 1.000, 1.000]
+  bloom:
+    threshold: 0.82
+    radius: 16
+    strength: 0.08
+  vignette:
+    strength: 0.10
+    start: 0.55
+  grain:
+    strength: 0.006
+  fade_in_s: 0.24
+  fade_out_s: 0.30
+
+typography:
+  wordmark: {font: lato-regular, tracking_em: 0.50, color: "#f7f7f5"}
+  display: {font: lato-light, color: "#f7f7f5"}
+  accent: {font: lato-light, color: "#9fb4c7"}
+  label: {font: lato-regular, tracking_em: 0.36, color: "#9fb4c7"}
+  body: {font: lato-light, color: "#e8eaec"}
+  rule: {color: "#9fb4c7"}
+
+palette:
+  ink: "#0b0d10"
+  obsidian: "#16191f"
+  champagne: "#9fb4c7"
+  ivory: "#f7f7f5"
+  cool: "#c9d6e2"
+
+audio:
+  preset: clean_minimal
+  bpm: 100
+  target_lufs: -15
+  true_peak_db: -1.5
